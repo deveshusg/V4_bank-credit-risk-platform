@@ -120,17 +120,30 @@ For step-by-step instructions across every module, notebook toggles (`EDA_FULL`,
 
 ## Repository Structure & Key Links
 
+The mortgage platform has nine numbered modules. Each has `scripts/`, `notebooks/`, and `tests/` folders. Saved results go to `residential_mortgage/00_data/processed/module_outputs/`, where Modules 1 and 2 keep sample and full runs apart.
+
 ```text
 V4_bank-credit-risk-platform/
-├── README.md                                  # Platform overview & showcase
-├── requirements.txt                           # Pinned Python dependencies (DuckDB 2.0.0, pandas 3.1.1, matplotlib 3.11.2, Jupyter)
-├── .gitignore                                 # Excludes full DBs, Parquets, CSVs, .scratch/ & docs/; tracks 0.03% sample DBs & PNG charts
-└── residential_mortgage/                      # Core platform package (see residential_mortgage/README.md)
-    ├── _settings/                             # paths/sampling/compute/sources.toml + config.py + regulatory_parameters.py + windows.py
-    ├── 00_data/                               # Ingestion, macro tables, sample builder & module_outputs/
-    ├── 01_data_foundation/                    # Leakage audit, feature catalogue, EDA & window notebooks
-    ├── 02_portfolio_analytics/                # 19-script pipeline + 14 unit tests
-    └── 03_rating_and_pd/ .. 08_model_risk_mgmt/
+├── README.md                                     # Platform overview and key results
+├── requirements.txt                              # Python packages needed to run the platform
+├── .gitignore                                    # Excludes raw data and full databases, allows selected sample files
+└── residential_mortgage/                         # Mortgage risk modules 0 to 8
+    ├── _settings/                                # Shared file paths, risk rules, and reporting windows
+    ├── 00_data/                                  # Data loading, sample builder, and saved outputs
+    │   ├── raw/                                  # Source loan files and economic data
+    │   └── processed/                            # Databases and module results
+    │       └── module_outputs/                   # Saved results by module
+    │           ├── 00_data/                      # Contains mortgages_sample.duckdb
+    │           ├── 01_data_foundation/           # Module 1 results by sample or full run
+    │           └── 02_portfolio_analytics/       # Module 2 results by sample or full run
+    │               ├── sample/                   # Results from the 0.03% sample portfolio
+    │               └── full/                     # Full-portfolio results are saved here after a full run
+    ├── 01_data_foundation/                       # Data checks, field definitions, and observation windows
+    ├── 02_portfolio_analytics/                   # Portfolio analysis
+    │   ├── scripts/                              # Python scripts that run the analysis
+    │   ├── notebooks/                            # Guides to the analysis scripts
+    │   └── tests/                                # Tests of portfolio calculations
+    └── 03_rating_and_pd/ .. 08_model_risk_mgmt/  # Planned modules for PD, LGD/EAD, IFRS 9, capital, stress testing, and model risk management
 ```
 
 | Document | Description |
